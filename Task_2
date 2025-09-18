@@ -1,0 +1,21 @@
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    def __init__(self, name):
+        self.nam = name  # should be: self.name = name (so that the object's name can be accessed correctly)
+
+
+    @abstractmethod
+    def speak(self): pass
+
+class Dog(Animal):
+    def __init__(self, name, breed):
+        self.breed = breed  # should be: super().__init__(name); self.breed = breed (to initialize parent class name)
+    
+    def speaks(self): return "woof"  # should be: def speak(self): return "woof" (method name must match abstract method)
+
+def intro(a: Animal):
+    print(a.name.upper(), "says", a.speak())
+
+buddy = Dog("Buddy", "beagle")
+intro(buddy)
